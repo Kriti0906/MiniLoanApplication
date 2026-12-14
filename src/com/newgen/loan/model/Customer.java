@@ -2,8 +2,7 @@ package com.newgen.loan.model;
 
 import java.time.LocalDate;
 
-/**
- * Module 1 - Model Layer
+/**S
  * Represents a loan applicant / customer.
  * Maps to the 'customers' table in the database.
  */
@@ -19,10 +18,7 @@ public class Customer {
     private double existingObligations; // Existing EMI obligations per month
     private LocalDate createdAt;
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Constructors
-    // ─────────────────────────────────────────────────────────────────────────
-
+  
     /** Default no-arg constructor */
     public Customer() {}
 
@@ -42,10 +38,7 @@ public class Customer {
         this.createdAt = createdAt;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Getters & Setters
-    // ─────────────────────────────────────────────────────────────────────────
-
+   
     public int getCustomerId() { return customerId; }
     public void setCustomerId(int customerId) { this.customerId = customerId; }
 
@@ -73,9 +66,7 @@ public class Customer {
     public LocalDate getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDate createdAt) { this.createdAt = createdAt; }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // toString — helpful for debugging
-    // ─────────────────────────────────────────────────────────────────────────
+   
 
     @Override
     public String toString() {
