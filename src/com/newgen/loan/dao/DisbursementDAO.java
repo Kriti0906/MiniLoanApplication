@@ -5,8 +5,7 @@ import com.newgen.loan.model.Disbursement;
 
 import java.sql.*;
 
-/**
- * Module 3 - Data Access Layer
+/*
  * Handles operations on the 'disbursement' table.
  */
 public class DisbursementDAO {
