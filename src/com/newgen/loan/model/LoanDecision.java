@@ -2,11 +2,9 @@ package com.newgen.loan.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Module 1 - Model Layer
+/*
  * Represents a reviewer's decision on a loan application.
  * Maps to the 'loan_decisions' table in the database.
- *
  * A decision is created when an application moves from:
  *   UNDER_REVIEW  → CREDIT_APPROVAL (approved)
  *   UNDER_REVIEW  → REJECTED        (rejected)
@@ -15,18 +13,13 @@ import java.time.LocalDateTime;
  */
 public class LoanDecision {
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Inner Enum: Decision Outcome
-    // ─────────────────────────────────────────────────────────────────────────
+
 
     public enum DecisionOutcome {
         APPROVED,
         REJECTED
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Fields
-    // ─────────────────────────────────────────────────────────────────────────
 
     private int decisionId;
     private int applicationId;          // Foreign key → applications table
@@ -35,9 +28,7 @@ public class LoanDecision {
     private String decisionReason;      // Mandatory when REJECTED; optional for APPROVED
     private LocalDateTime decidedAt;
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Constructors
-    // ─────────────────────────────────────────────────────────────────────────
+    
 
     /** Default no-arg constructor */
     public LoanDecision() {}
@@ -54,9 +45,6 @@ public class LoanDecision {
         this.decidedAt = decidedAt;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Getters & Setters
-    // ─────────────────────────────────────────────────────────────────────────
 
     public int getDecisionId() { return decisionId; }
     public void setDecisionId(int decisionId) { this.decisionId = decisionId; }
@@ -76,9 +64,6 @@ public class LoanDecision {
     public LocalDateTime getDecidedAt() { return decidedAt; }
     public void setDecidedAt(LocalDateTime decidedAt) { this.decidedAt = decidedAt; }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // toString
-    // ─────────────────────────────────────────────────────────────────────────
 
     @Override
     public String toString() {
