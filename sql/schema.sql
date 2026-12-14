@@ -1,8 +1,4 @@
--- =============================================================================
 -- Database Schema for Mini Loan Origination Application
--- Newgen Campus Assignment
--- Compatible with MySQL 8.0+
--- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS loan_db;
 USE loan_db;
@@ -57,7 +53,7 @@ CREATE TABLE IF NOT EXISTS disbursement (
     CONSTRAINT fk_disb_app FOREIGN KEY (application_id) REFERENCES loan_application(application_id) ON DELETE RESTRICT
 );
 
--- 4. Application History Table (Audit Trail)
+-- 4. Application History Table 
 CREATE TABLE IF NOT EXISTS application_history (
     history_id INT AUTO_INCREMENT PRIMARY KEY,
     application_id INT NOT NULL,
