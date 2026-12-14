@@ -17,7 +17,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * Module 7 - Background Utility Layer
  * CoreDataPush Utility:
  * 1. Finds all applications currently in 'CORE_BANKING_PUSH' stage (i.e. successfully disbursed).
  * 2. Pushes records to 'NG_CORE_BANKING' table with all required values:
@@ -123,14 +122,14 @@ public class CoreDataPushUtility implements Runnable {
             historyDAO.insertHistory(conn, hist);
 
             conn.commit();
-            System.out.println("  ✅ Case [App ID: " + appId + "] pushed to NG_CORE_BANKING -> Status: EXIT");
+            System.out.println("Case [App ID: " + appId + "] pushed to NG_CORE_BANKING -> Status: EXIT");
             return true;
 
         } catch (Exception e) {
             if (conn != null) {
                 try { conn.rollback(); } catch (SQLException ignored) {}
             }
-            System.err.println("  ❌ Failed pushing App ID " + appId + " to Core Banking: " + e.getMessage());
+            System.err.println(" Failed pushing App ID " + appId + " to Core Banking: " + e.getMessage());
             return false;
         } finally {
             if (conn != null) {
