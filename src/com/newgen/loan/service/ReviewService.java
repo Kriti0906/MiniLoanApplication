@@ -11,8 +11,7 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
-/**
- * Module 4 - Service Layer
+/*
  * Reviewer decision flow (UNDER_REVIEW -> CREDIT_APPROVAL or REJECTED)
  * and Credit Approval decision (CREDIT_APPROVAL -> DISBURSEMENT or REJECTED).
  */
