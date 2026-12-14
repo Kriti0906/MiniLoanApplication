@@ -4,8 +4,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Module 7 - Background Utility Layer
+/*
  * Manages ScheduledExecutorService background scheduler and immediate manual triggers.
  */
 public class UtilityRunner {
@@ -26,7 +25,7 @@ public class UtilityRunner {
             scheduler.scheduleAtFixedRate(overdueUtility, initialDelaySeconds, periodSeconds, TimeUnit.SECONDS);
             scheduler.scheduleAtFixedRate(corePushUtility, initialDelaySeconds + 5, periodSeconds, TimeUnit.SECONDS);
             isSchedulerStarted = true;
-            System.out.println("⏰ [Scheduler] Background utilities active. Running every " + periodSeconds + " seconds.");
+            System.out.println(" [Scheduler] Background utilities active. Running every " + periodSeconds + " seconds.");
         }
     }
 
@@ -48,7 +47,7 @@ public class UtilityRunner {
         if (isSchedulerStarted) {
             scheduler.shutdown();
             isSchedulerStarted = false;
-            System.out.println("🛑 [Scheduler] Background utilities shut down.");
+            System.out.println(" [Scheduler] Background utilities shut down.");
         }
     }
 }
