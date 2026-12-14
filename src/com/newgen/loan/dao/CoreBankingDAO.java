@@ -6,8 +6,7 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * Module 3 - Data Access Layer
+/*
  * Handles push operations to NG_CORE_BANKING table.
  * Includes duplicate safety checks.
  */
