@@ -4,8 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-/**
- * Module 4 - Service Layer
+/*
  * Manages configurable business date (defaults to today).
  * Business timestamps combine this date with current local time.
  */
