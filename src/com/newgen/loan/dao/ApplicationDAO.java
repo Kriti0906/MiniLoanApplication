@@ -7,8 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Module 3 - Data Access Layer
+/*
  * Handles CRUD and workflow queries for 'loan_application' table.
  */
 public class ApplicationDAO {
