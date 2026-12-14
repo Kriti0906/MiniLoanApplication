@@ -16,7 +16,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Module 4 - Service Layer
  * Application lifecycle management:
  * - DRAFT creation & editing
  * - Submission with full transactional integrity and state transition (DRAFT -> UNDER_REVIEW or REJECTED)
