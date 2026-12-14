@@ -4,8 +4,7 @@ import com.newgen.loan.service.BusinessDateConfig;
 
 import java.time.LocalDate;
 
-/**
- * Module 5 - Console Layer
+/*
  * Main interactive console entry point for the Loan Origination Application.
  */
 public class MainMenu {
@@ -19,7 +18,7 @@ public class MainMenu {
 
     public void start() {
         while (true) {
-            ConsoleHelper.printHeader("🏦 MINI LOAN ORIGINATION SYSTEM");
+            ConsoleHelper.printHeader(" MINI LOAN ORIGINATION SYSTEM");
             System.out.println("Current Business Date: " + BusinessDateConfig.getBusinessDate());
             System.out.println("─".repeat(50));
             System.out.println("1. Customer Management (Register / Search)");
@@ -43,10 +42,10 @@ public class MainMenu {
                 case 7 -> configureBusinessDate();
                 case 8 -> {
                     com.newgen.loan.utility.UtilityRunner.shutdownScheduler();
-                    System.out.println("\n👋 Thank you for using the Mini Loan Origination System. Goodbye!");
+                    System.out.println("\n Thank you for using the Mini Loan Origination System. Goodbye!");
                     return;
                 }
-                default -> System.out.println("❌ Invalid selection! Please choose between 1 and 8.");
+                default -> System.out.println(" Invalid selection! Please choose between 1 and 8.");
             }
         }
     }
@@ -62,10 +61,10 @@ public class MainMenu {
         if (opt == 1) {
             LocalDate customDate = ConsoleHelper.readDate("Enter New Business Date");
             BusinessDateConfig.setBusinessDate(customDate);
-            System.out.println("✅ Business Date successfully updated to: " + customDate);
+            System.out.println(" Business Date successfully updated to: " + customDate);
         } else if (opt == 2) {
             BusinessDateConfig.resetToToday();
-            System.out.println("✅ Business Date reset to today: " + BusinessDateConfig.getBusinessDate());
+            System.out.println(" Business Date reset to today: " + BusinessDateConfig.getBusinessDate());
         }
     }
 
