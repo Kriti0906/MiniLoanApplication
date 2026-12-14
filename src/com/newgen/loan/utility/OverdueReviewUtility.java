@@ -15,7 +15,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Module 7 - Background Utility Layer
  * Overdue Review Utility:
  * 1. Finds all applications in UNDER_REVIEW status.
  * 2. Checks review ageing: if older than 2 calendar days from submission,
