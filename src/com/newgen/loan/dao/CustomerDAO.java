@@ -7,8 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Module 3 - Data Access Layer
+/*
  * Handles CRUD and lookup queries for 'customer' table.
  */
 public class CustomerDAO {
