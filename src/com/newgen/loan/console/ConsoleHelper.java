@@ -6,7 +6,6 @@ import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 /**
- * Module 5 - Console Layer
  * Utility helper for robust console reading, validation, and decorative menus.
  */
 public class ConsoleHelper {
@@ -26,7 +25,7 @@ public class ConsoleHelper {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("❌ Invalid input! Please enter a valid integer.");
+                System.out.println(" Invalid input! Please enter a valid integer.");
             }
         }
     }
@@ -38,7 +37,7 @@ public class ConsoleHelper {
             try {
                 return Double.parseDouble(input);
             } catch (NumberFormatException e) {
-                System.out.println("❌ Invalid input! Please enter a valid decimal number.");
+                System.out.println(" Invalid input! Please enter a valid decimal number.");
             }
         }
     }
@@ -50,7 +49,7 @@ public class ConsoleHelper {
             try {
                 return LocalDate.parse(input, DATE_FORMATTER);
             } catch (DateTimeParseException e) {
-                System.out.println("❌ Invalid date format! Please use YYYY-MM-DD.");
+                System.out.println(" Invalid date format! Please use YYYY-MM-DD.");
             }
         }
     }
@@ -61,7 +60,7 @@ public class ConsoleHelper {
             String input = scanner.nextLine().trim().toUpperCase();
             if (input.equals("Y") || input.equals("YES")) return true;
             if (input.equals("N") || input.equals("NO")) return false;
-            System.out.println("❌ Please enter 'Y' or 'N'.");
+            System.out.println(" Please enter 'Y' or 'N'.");
         }
     }
 
