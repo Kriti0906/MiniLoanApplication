@@ -5,8 +5,7 @@ import com.newgen.loan.model.UtilityRun;
 
 import java.sql.*;
 
-/**
- * Module 3 - Data Access Layer
+/*
  * Handles logging utility execution runs in 'utility_run' table.
  */
 public class UtilityRunDAO {
