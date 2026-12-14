@@ -2,8 +2,7 @@ package com.newgen.loan.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Module 1 - Model Layer
+/*
  * Represents one execution run of the background utility.
  * Maps to the 'utility_runs' table in the database.
  *
@@ -13,9 +12,7 @@ import java.time.LocalDateTime;
  */
 public class UtilityRun {
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Fields
-    // ─────────────────────────────────────────────────────────────────────────
+   
 
     private int runId;
     private String utilityName;           // e.g., "OverdueAlertUtility", "CoreBankingPushUtility"
@@ -26,9 +23,7 @@ public class UtilityRun {
     private int alertsCreated;            // Alerts inserted (for OverdueAlertUtility)
     private String errorMessage;          // Populated only on FAILURE
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Constructors
-    // ─────────────────────────────────────────────────────────────────────────
+   
 
     /** Default no-arg constructor */
     public UtilityRun() {}
@@ -47,9 +42,7 @@ public class UtilityRun {
         this.errorMessage = errorMessage;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Getters & Setters
-    // ─────────────────────────────────────────────────────────────────────────
+   
 
     public int getRunId() { return runId; }
     public void setRunId(int runId) { this.runId = runId; }
@@ -74,10 +67,6 @@ public class UtilityRun {
 
     public String getErrorMessage() { return errorMessage; }
     public void setErrorMessage(String errorMessage) { this.errorMessage = errorMessage; }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // toString
-    // ─────────────────────────────────────────────────────────────────────────
 
     @Override
     public String toString() {
