@@ -10,7 +10,6 @@ import com.newgen.loan.service.EligibilityService;
 import java.util.List;
 
 /**
- * Console Layer
  * Application operations: Create Draft, Edit Draft, Submit with Auto-Eligibility, View Details & History.
  */
 public class ApplicationMenu {
