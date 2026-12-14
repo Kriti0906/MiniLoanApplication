@@ -8,7 +8,6 @@ import com.newgen.loan.service.CalculationService;
 import com.newgen.loan.service.DisbursementService;
 
 /**
- * Module 5 - Console Layer
  * Disbursement operations: Trigger simulated disbursement and view voucher details.
  */
 public class DisbursementMenu {
@@ -29,7 +28,7 @@ public class DisbursementMenu {
                 case 1 -> performDisbursement();
                 case 2 -> viewDisbursement();
                 case 3 -> { return; }
-                default -> System.out.println("❌ Invalid option. Try again.");
+                default -> System.out.println(" Invalid option. Try again.");
             }
         }
     }
@@ -40,11 +39,11 @@ public class DisbursementMenu {
             int appId = ConsoleHelper.readInt("Enter Application ID");
             Application app = appService.getApplicationById(appId);
             if (app == null) {
-                System.out.println("❌ Application not found.");
+                System.out.println(" Application not found.");
                 return;
             }
             if (app.getStatus() != Application.Status.DISBURSEMENT) {
-                System.out.println("❌ Application is not in DISBURSEMENT stage! Current status: " + app.getStatus());
+                System.out.println(" Application is not in DISBURSEMENT stage! Current status: " + app.getStatus());
                 return;
             }
 
@@ -54,7 +53,7 @@ public class DisbursementMenu {
 
             Disbursement d = disbursementService.disburseLoan(appId, refNo, operator);
 
-            System.out.println("\n🎉 DISBURSEMENT COMPLETED SUCCESSFULLY!");
+            System.out.println("\n DISBURSEMENT COMPLETED SUCCESSFULLY!");
             System.out.println("Disbursement ID  : " + d.getDisbursementId());
             System.out.println("Application ID   : " + d.getApplicationId());
             System.out.println("Disbursed Amount : " + CalculationService.formatCurrency(d.getDisbursedAmount()));
@@ -62,7 +61,7 @@ public class DisbursementMenu {
             System.out.println("Disbursed Date   : " + d.getDisbursedAt());
             System.out.println("Next Stage       : Moved to CORE_BANKING_PUSH");
         } catch (Exception e) {
-            System.out.println("\n❌ Disbursement failed: " + e.getMessage());
+            System.out.println("\n Disbursement failed: " + e.getMessage());
         }
     }
 
@@ -71,7 +70,7 @@ public class DisbursementMenu {
         try {
             Disbursement d = disbursementDAO.findByApplicationId(appId);
             if (d == null) {
-                System.out.println("❌ No disbursement found for Application ID: " + appId);
+                System.out.println(" No disbursement found for Application ID: " + appId);
             } else {
                 System.out.println("\n--- DISBURSEMENT RECORD ---");
                 System.out.println("Disbursement ID  : " + d.getDisbursementId());
@@ -81,7 +80,7 @@ public class DisbursementMenu {
                 System.out.println("Disbursed Date   : " + d.getDisbursedAt());
             }
         } catch (Exception e) {
-            System.out.println("❌ Error: " + e.getMessage());
+            System.out.println(" Error: " + e.getMessage());
         }
     }
 }
