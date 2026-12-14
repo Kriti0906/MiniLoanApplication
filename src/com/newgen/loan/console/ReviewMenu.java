@@ -5,8 +5,7 @@ import com.newgen.loan.service.ApplicationService;
 import com.newgen.loan.service.CalculationService;
 import com.newgen.loan.service.ReviewService;
 
-/**
- * Module 5 - Console Layer
+/*
  * Reviewer and Credit Approval decision workflows.
  */
 public class ReviewMenu {
@@ -26,7 +25,7 @@ public class ReviewMenu {
                 case 1 -> processUnderReview();
                 case 2 -> processCreditApproval();
                 case 3 -> { return; }
-                default -> System.out.println("❌ Invalid option. Try again.");
+                default -> System.out.println(" Invalid option. Try again.");
             }
         }
     }
@@ -37,11 +36,11 @@ public class ReviewMenu {
             int appId = ConsoleHelper.readInt("Enter Application ID");
             Application app = appService.getApplicationById(appId);
             if (app == null) {
-                System.out.println("❌ Application not found.");
+                System.out.println(" Application not found.");
                 return;
             }
             if (app.getStatus() != Application.Status.UNDER_REVIEW) {
-                System.out.println("❌ Application is not in UNDER_REVIEW status. Current status: " + app.getStatus());
+                System.out.println(" Application is not in UNDER_REVIEW status. Current status: " + app.getStatus());
                 return;
             }
 
@@ -57,12 +56,12 @@ public class ReviewMenu {
 
             reviewService.decideReview(appId, approve, reviewerCode, reason);
             if (approve) {
-                System.out.println("\n✅ Application approved! Moved to CREDIT_APPROVAL stage.");
+                System.out.println("\n Application approved! Moved to CREDIT_APPROVAL stage.");
             } else {
-                System.out.println("\n🚫 Application rejected! Moved to REJECTED terminal stage.");
+                System.out.println("\n Application rejected! Moved to REJECTED terminal stage.");
             }
         } catch (Exception e) {
-            System.out.println("\n❌ Action failed: " + e.getMessage());
+            System.out.println("\n Action failed: " + e.getMessage());
         }
     }
 
@@ -72,11 +71,11 @@ public class ReviewMenu {
             int appId = ConsoleHelper.readInt("Enter Application ID");
             Application app = appService.getApplicationById(appId);
             if (app == null) {
-                System.out.println("❌ Application not found.");
+                System.out.println(" Application not found.");
                 return;
             }
             if (app.getStatus() != Application.Status.CREDIT_APPROVAL) {
-                System.out.println("❌ Application is not in CREDIT_APPROVAL status. Current status: " + app.getStatus());
+                System.out.println(" Application is not in CREDIT_APPROVAL status. Current status: " + app.getStatus());
                 return;
             }
 
@@ -89,13 +88,13 @@ public class ReviewMenu {
 
             reviewService.decideCreditApproval(appId, approve, officerCode, reason);
             if (approve) {
-                System.out.println("\n✅ Credit approved! Moved to DISBURSEMENT stage.");
-                System.out.println("📄 [Document Generation Pointer]: Application Form generated.");
+                System.out.println("\n Credit approved! Moved to DISBURSEMENT stage.");
+                System.out.println(" [Document Generation Pointer]: Application Form generated.");
             } else {
-                System.out.println("\n🚫 Credit approval denied! Moved to REJECTED terminal stage.");
+                System.out.println("\n Credit approval denied! Moved to REJECTED terminal stage.");
             }
         } catch (Exception e) {
-            System.out.println("\n❌ Action failed: " + e.getMessage());
+            System.out.println("\n Action failed: " + e.getMessage());
         }
     }
 }
