@@ -4,8 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 
-/**
- * Module 4 - Service Layer
+/*
  * Financial calculations using BigDecimal for precision.
  * Implements exact EMI & FOIR formulas per specification.
  */
