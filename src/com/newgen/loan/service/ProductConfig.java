@@ -1,7 +1,6 @@
 package com.newgen.loan.service;
 
-/**
- * Module 4 - Service Layer
+/*
  * Holds configurable business product parameters for PERSONAL and EDUCATION loans.
  * These can be changed dynamically by the business without code redesign.
  */
