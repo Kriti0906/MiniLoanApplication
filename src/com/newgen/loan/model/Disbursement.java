@@ -3,19 +3,15 @@ package com.newgen.loan.model;
 import java.time.LocalDateTime;
 
 /**
- * Module 1 - Model Layer
  * Represents the disbursement record for an approved loan.
  * Maps to the 'disbursements' table in the database.
- *
  * A disbursement record is created when an application moves from
  * CREDIT_APPROVAL → DISBURSEMENT stage.
  * Duplicate disbursement attempts must be blocked (unique constraint on applicationId).
  */
 public class Disbursement {
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Fields
-    // ─────────────────────────────────────────────────────────────────────────
+   
 
     private int disbursementId;
     private int applicationId;        // Foreign key → applications (unique — one disbursement per app)
@@ -23,9 +19,7 @@ public class Disbursement {
     private double disbursedAmount;   // Actual amount disbursed (= approved amount)
     private LocalDateTime disbursedAt;
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Constructors
-    // ─────────────────────────────────────────────────────────────────────────
+   
 
     /** Default no-arg constructor */
     public Disbursement() {}
@@ -40,9 +34,7 @@ public class Disbursement {
         this.disbursedAt = disbursedAt;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Getters & Setters
-    // ─────────────────────────────────────────────────────────────────────────
+    
 
     public int getDisbursementId() { return disbursementId; }
     public void setDisbursementId(int disbursementId) { this.disbursementId = disbursementId; }
@@ -59,9 +51,7 @@ public class Disbursement {
     public LocalDateTime getDisbursedAt() { return disbursedAt; }
     public void setDisbursedAt(LocalDateTime disbursedAt) { this.disbursedAt = disbursedAt; }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // toString
-    // ─────────────────────────────────────────────────────────────────────────
+    
 
     @Override
     public String toString() {
