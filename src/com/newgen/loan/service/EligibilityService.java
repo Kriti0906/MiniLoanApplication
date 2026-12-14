@@ -8,8 +8,7 @@ import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Module 4 - Service Layer
+/*
  * Evaluates lending rules, EMI, and FOIR eligibility.
  */
 public class EligibilityService {
