@@ -7,8 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Module 3 - Data Access Layer
+/*
  * Handles alerts in 'system_alerts' table.
  * Enforces uniqueness on (application_id, alert_type) so repeat utility runs don't create duplicate alerts.
  */
