@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Module 5 - Console Layer
  * Customer management menus: Register, Search, View Details.
  */
 public class CustomerMenu {
@@ -31,7 +30,7 @@ public class CustomerMenu {
                 case 3 -> searchByMobile();
                 case 4 -> searchByName();
                 case 5 -> { return; }
-                default -> System.out.println("❌ Invalid option. Try again.");
+                default -> System.out.println(" Invalid option. Try again.");
             }
         }
     }
@@ -57,9 +56,9 @@ public class CustomerMenu {
             c.setExistingObligations(obligations);
 
             int customerId = customerService.registerCustomer(c);
-            System.out.println("\n✅ Customer registered successfully! Assigned Customer ID: " + customerId);
+            System.out.println("\n Customer registered successfully! Assigned Customer ID: " + customerId);
         } catch (Exception e) {
-            System.out.println("\n❌ Registration Failed: " + e.getMessage());
+            System.out.println("\n Registration Failed: " + e.getMessage());
         }
     }
 
@@ -70,10 +69,10 @@ public class CustomerMenu {
             if (c != null) {
                 displayCustomerDetails(c);
             } else {
-                System.out.println("❌ No customer found with ID: " + id);
+                System.out.println(" No customer found with ID: " + id);
             }
         } catch (Exception e) {
-            System.out.println("❌ Database error: " + e.getMessage());
+            System.out.println(" Database error: " + e.getMessage());
         }
     }
 
@@ -84,10 +83,10 @@ public class CustomerMenu {
             if (c != null) {
                 displayCustomerDetails(c);
             } else {
-                System.out.println("❌ No customer found with Mobile: " + mobile);
+                System.out.println(" No customer found with Mobile: " + mobile);
             }
         } catch (Exception e) {
-            System.out.println("❌ Database error: " + e.getMessage());
+            System.out.println(" Database error: " + e.getMessage());
         }
     }
 
@@ -96,7 +95,7 @@ public class CustomerMenu {
         try {
             List<Customer> list = customerService.searchCustomers(keyword);
             if (list.isEmpty()) {
-                System.out.println("❌ No matching customers found.");
+                System.out.println(" No matching customers found.");
             } else {
                 System.out.println("\nFound " + list.size() + " customer(s):");
                 for (Customer c : list) {
@@ -106,12 +105,12 @@ public class CustomerMenu {
                 }
             }
         } catch (Exception e) {
-            System.out.println("❌ Database error: " + e.getMessage());
+            System.out.println(" Database error: " + e.getMessage());
         }
     }
 
     public static void displayCustomerDetails(Customer c) {
-        System.out.println("\n--- CUSTOMER PROFILE ---");
+        System.out.println("\n CUSTOMER PROFILE ");
         System.out.println("Customer ID      : " + c.getCustomerId());
         System.out.println("Name             : " + c.getName());
         System.out.println("Date of Birth    : " + c.getDateOfBirth());
