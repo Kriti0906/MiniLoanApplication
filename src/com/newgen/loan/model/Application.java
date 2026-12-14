@@ -3,29 +3,17 @@ package com.newgen.loan.model;
 import java.time.LocalDateTime;
 
 /**
- * Module 1 - Model Layer
  * Represents a loan application.
  * Maps to the 'applications' table in the database.
- *
  * Product types: PERSONAL, EDUCATION
  * Status values (State Machine):
- *   DRAFT → UNDER_REVIEW → CREDIT_APPROVAL → DISBURSEMENT → CORE_BANKING_PUSH → EXIT
- *                        ↘ REJECTED         ↗ REJECTED
  */
 public class Application {
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // Inner Enum: Product Type
-    // ─────────────────────────────────────────────────────────────────────────
 
     public enum ProductType {
         PERSONAL,
         EDUCATION
     }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // Inner Enum: Application Status (State Machine stages)
-    // ─────────────────────────────────────────────────────────────────────────
 
     public enum Status {
         DRAFT,
@@ -37,9 +25,6 @@ public class Application {
         EXIT
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Fields
-    // ─────────────────────────────────────────────────────────────────────────
 
     private int applicationId;
     private int customerId;              // Foreign key → customers table
@@ -55,11 +40,7 @@ public class Application {
     private LocalDateTime submittedAt;
     private LocalDateTime decidedAt;
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Constructors
-    // ─────────────────────────────────────────────────────────────────────────
 
-    /** Default no-arg constructor */
     public Application() {}
 
     /** Full constructor — used when loading from DB */
@@ -82,9 +63,6 @@ public class Application {
         this.decidedAt = decidedAt;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Getters & Setters
-    // ─────────────────────────────────────────────────────────────────────────
 
     public int getApplicationId() { return applicationId; }
     public void setApplicationId(int applicationId) { this.applicationId = applicationId; }
@@ -124,10 +102,6 @@ public class Application {
 
     public LocalDateTime getDecidedAt() { return decidedAt; }
     public void setDecidedAt(LocalDateTime decidedAt) { this.decidedAt = decidedAt; }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // toString
-    // ─────────────────────────────────────────────────────────────────────────
 
     @Override
     public String toString() {
