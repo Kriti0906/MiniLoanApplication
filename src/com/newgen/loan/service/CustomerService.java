@@ -9,8 +9,7 @@ import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Module 4 - Service Layer
+/*
  * Business validations for customers:
  * - Age must be 21 to 60 completed years on submission date.
  * - Mobile must be exactly 10 digits and unique.
