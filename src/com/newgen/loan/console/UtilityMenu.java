@@ -2,8 +2,7 @@ package com.newgen.loan.console;
 
 import com.newgen.loan.utility.UtilityRunner;
 
-/**
- * Module 7 - Console Layer
+/*
  * Utility control desk: Run utilities immediately on demand or configure background schedules.
  */
 public class UtilityMenu {
@@ -37,7 +36,7 @@ public class UtilityMenu {
                     UtilityRunner.startBackgroundScheduler(5, interval);
                 }
                 case 5 -> { return; }
-                default -> System.out.println("❌ Invalid option. Try again.");
+                default -> System.out.println(" Invalid option. Try again.");
             }
         }
     }
