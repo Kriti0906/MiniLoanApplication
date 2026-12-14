@@ -3,8 +3,7 @@ package com.newgen.loan.db;
 import java.io.InputStream;
 import java.util.Properties;
 
-/**
- * Module 2 - Database Configuration
+/*
  * Loads database connection properties from db.properties or uses defaults.
  */
 public class DBConfig {
