@@ -4,8 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Module 2 - Database Connection Manager
+/*
  * Provides thread-safe access to JDBC connections using Singleton pattern / factory methods.
  */
 public class DBConnection {
@@ -25,7 +24,6 @@ public class DBConnection {
     /**
      * Gets a new database connection.
      * Callers are responsible for closing connections (prefer try-with-resources).
-     *
      * @return Connection instance
      * @throws SQLException if a connection failure occurs
      */
@@ -39,7 +37,6 @@ public class DBConnection {
 
     /**
      * Helper method to test database connectivity.
-     *
      * @return true if connection succeeds, false otherwise
      */
     public static boolean testConnection() {
