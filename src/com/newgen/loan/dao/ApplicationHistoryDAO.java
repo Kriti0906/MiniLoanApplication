@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Module 3 - Data Access Layer
  * Handles audit logging in 'application_history' table.
  */
 public class ApplicationHistoryDAO {
