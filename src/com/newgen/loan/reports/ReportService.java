@@ -8,7 +8,6 @@ import java.sql.*;
 import java.time.LocalDate;
 
 /**
- * Module 6 - SQL Reports Layer
  * Executes the six parameterized SQL reports specified in the assignment.
  */
 public class ReportService {
