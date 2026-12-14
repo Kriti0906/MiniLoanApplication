@@ -3,18 +3,13 @@ package com.newgen.loan.model;
 import java.time.LocalDateTime;
 
 /**
- * Module 1 - Model Layer
  * Represents a single audit trail entry for an application's status change.
  * Maps to the 'application_history' table in the database.
- *
  * Every time an application moves from one status to another,
  * a history record is inserted — this gives a full audit trail.
  */
 public class ApplicationHistory {
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Fields
-    // ─────────────────────────────────────────────────────────────────────────
 
     private int historyId;
     private int applicationId;             // Foreign key → applications table
@@ -25,9 +20,6 @@ public class ApplicationHistory {
     private LocalDateTime performedAt;    // When the transition happened
     private String remarks;               // Optional notes (e.g., rejection reason echo)
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Constructors
-    // ─────────────────────────────────────────────────────────────────────────
 
     /** Default no-arg constructor */
     public ApplicationHistory() {}
@@ -47,9 +39,7 @@ public class ApplicationHistory {
         this.remarks = remarks;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Getters & Setters
-    // ─────────────────────────────────────────────────────────────────────────
+   
 
     public int getHistoryId() { return historyId; }
     public void setHistoryId(int historyId) { this.historyId = historyId; }
@@ -75,10 +65,7 @@ public class ApplicationHistory {
     public String getRemarks() { return remarks; }
     public void setRemarks(String remarks) { this.remarks = remarks; }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // toString
-    // ─────────────────────────────────────────────────────────────────────────
-
+    
     @Override
     public String toString() {
         return "ApplicationHistory{" +
