@@ -41,4 +41,3 @@ DRAFT → UNDER_REVIEW → CREDIT_APPROVAL → DISBURSEMENT → CORE_BANKING_PUS
 
 **FOIR:** `(obligations + EMI) / monthlyIncome × 100` — must be ≤ 50%
 
----
