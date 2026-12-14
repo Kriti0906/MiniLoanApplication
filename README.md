@@ -1,7 +1,7 @@
 # Mini Loan Origination Application
 
 
-A beginner-level, console-driven loan origination system implementing an end-to-end loan lifecycle.
+A console-driven loan origination system implementing an end-to-end loan lifecycle.
 
 ---
 
