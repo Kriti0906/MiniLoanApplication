@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
- * Handles CRUD and workflow queries for 'loan_application' table.
+ * Handles CRUD and workflow queries for loan_application table.
  */
 public class ApplicationDAO {
 
