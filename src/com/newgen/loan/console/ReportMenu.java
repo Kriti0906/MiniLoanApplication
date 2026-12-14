@@ -4,8 +4,7 @@ import com.newgen.loan.reports.ReportService;
 
 import java.time.LocalDate;
 
-/**
- * Module 6 - Console Layer
+/*
  * Exposes the six SQL reports through an interactive menu.
  */
 public class ReportMenu {
@@ -14,7 +13,7 @@ public class ReportMenu {
 
     public void showMenu() {
         while (true) {
-            ConsoleHelper.printHeader("📊 EXECUTIVE SQL REPORTS DESK");
+            ConsoleHelper.printHeader(" EXECUTIVE SQL REPORTS DESK");
             System.out.println("1. Application Register (Filter by Product & Status)");
             System.out.println("2. Product Pipeline (By Product/Status & Branch/Product)");
             System.out.println("3. Daily / Monthly / Quarterly Disbursement Summary");
@@ -40,7 +39,7 @@ public class ReportMenu {
                 case 5 -> reportService.runCustomersWithoutDisbursement();
                 case 6 -> reportService.runRepeatApplicants();
                 case 7 -> { return; }
-                default -> System.out.println("❌ Invalid option. Try again.");
+                default -> System.out.println(" Invalid option. Try again.");
             }
         }
     }
