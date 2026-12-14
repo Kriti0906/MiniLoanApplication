@@ -12,8 +12,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 
-/**
- * Module 4 - Service Layer
+/*
  * Simulated loan disbursement:
  * - Disburses only from DISBURSEMENT stage
  * - Unique reference per transaction
