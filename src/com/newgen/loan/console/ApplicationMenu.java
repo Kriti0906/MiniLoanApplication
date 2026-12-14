@@ -10,7 +10,7 @@ import com.newgen.loan.service.EligibilityService;
 import java.util.List;
 
 /**
- * Module 5 - Console Layer
+ * Console Layer
  * Application operations: Create Draft, Edit Draft, Submit with Auto-Eligibility, View Details & History.
  */
 public class ApplicationMenu {
@@ -36,7 +36,7 @@ public class ApplicationMenu {
                 case 4 -> viewDetails();
                 case 5 -> viewCustomerApplications();
                 case 6 -> { return; }
-                default -> System.out.println("❌ Invalid option. Try again.");
+                default -> System.out.println("Invalid option. Try again.");
             }
         }
     }
@@ -56,9 +56,9 @@ public class ApplicationMenu {
             String branch = ConsoleHelper.readString("Enter Branch Code (e.g. DEL01)");
 
             int appId = appService.createDraftApplication(custId, pType, amount, tenure, branch);
-            System.out.println("\n✅ DRAFT Application created successfully! Application ID: " + appId);
+            System.out.println("\n DRAFT Application created successfully! Application ID: " + appId);
         } catch (Exception e) {
-            System.out.println("\n❌ Could not create draft: " + e.getMessage());
+            System.out.println("\n Could not create draft: " + e.getMessage());
         }
     }
 
@@ -68,11 +68,11 @@ public class ApplicationMenu {
             int appId = ConsoleHelper.readInt("Enter Application ID to edit");
             Application app = appService.getApplicationById(appId);
             if (app == null) {
-                System.out.println("❌ Application not found.");
+                System.out.println(" Application not found.");
                 return;
             }
             if (app.getStatus() != Application.Status.DRAFT) {
-                System.out.println("❌ Only DRAFT applications can be edited. Current status: " + app.getStatus());
+                System.out.println(" Only DRAFT applications can be edited. Current status: " + app.getStatus());
                 return;
             }
 
@@ -83,9 +83,9 @@ public class ApplicationMenu {
             int newTenure = ConsoleHelper.readInt("Enter New Tenure (Months)");
 
             appService.updateDraft(appId, newAmount, newTenure);
-            System.out.println("\n✅ Draft application updated successfully!");
+            System.out.println("\n Draft application updated successfully!");
         } catch (Exception e) {
-            System.out.println("\n❌ Update failed: " + e.getMessage());
+            System.out.println("\n Update failed: " + e.getMessage());
         }
     }
 
@@ -100,16 +100,16 @@ public class ApplicationMenu {
             System.out.println("Calculated FOIR : " + result.getFoir() + "%");
 
             if (result.isEligible()) {
-                System.out.println("Status          : ✅ ELIGIBLE -> Moved to UNDER_REVIEW stage");
+                System.out.println("Status :  ELIGIBLE -> Moved to UNDER_REVIEW stage");
             } else {
-                System.out.println("Status          : ❌ INELIGIBLE -> Moved to REJECTED stage");
+                System.out.println("Status : INELIGIBLE -> Moved to REJECTED stage");
                 System.out.println("Failed Rules / Reasons:");
                 for (String r : result.getFailureReasons()) {
                     System.out.println("  • " + r);
                 }
             }
         } catch (Exception e) {
-            System.out.println("\n❌ Submission failed: " + e.getMessage());
+            System.out.println("\n Submission failed: " + e.getMessage());
         }
     }
 
@@ -118,7 +118,7 @@ public class ApplicationMenu {
         try {
             Application a = appService.getApplicationById(appId);
             if (a == null) {
-                System.out.println("❌ Application not found.");
+                System.out.println(" Application not found.");
                 return;
             }
 
@@ -138,7 +138,7 @@ public class ApplicationMenu {
 
             // Display audit history
             List<ApplicationHistory> histList = historyDAO.findByApplicationId(appId);
-            System.out.println("\n--- AUDIT TRAIL / STATUS HISTORY ---");
+            System.out.println("\n AUDIT TRAIL / STATUS HISTORY ");
             if (histList.isEmpty()) {
                 System.out.println("No history records found.");
             } else {
@@ -149,7 +149,7 @@ public class ApplicationMenu {
                 }
             }
         } catch (Exception e) {
-            System.out.println("❌ Error fetching details: " + e.getMessage());
+            System.out.println(" Error fetching details: " + e.getMessage());
         }
     }
 
@@ -158,7 +158,7 @@ public class ApplicationMenu {
         try {
             List<Application> list = appService.getApplicationsByCustomer(custId);
             if (list.isEmpty()) {
-                System.out.println("❌ No applications found for this customer.");
+                System.out.println(" No applications found for this customer.");
             } else {
                 System.out.println("\nCustomer's Applications (" + list.size() + "):");
                 for (Application a : list) {
@@ -169,7 +169,7 @@ public class ApplicationMenu {
                 }
             }
         } catch (Exception e) {
-            System.out.println("❌ Error: " + e.getMessage());
+            System.out.println(" Error: " + e.getMessage());
         }
     }
 }
